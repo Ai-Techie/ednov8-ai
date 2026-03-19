@@ -39,14 +39,14 @@ const phases = [
   {
     number: "03",
     title: "Technical Build",
-    sessions: "Sessions 5-7",
+    sessions: "Sessions 5-8",
     description: "Design and build your own AI-powered application using no-code tools.",
     icon: Code2,
   },
   {
     number: "04",
     title: "Launch Prep",
-    sessions: "Sessions 8-10",
+    sessions: "Sessions 9-12",
     description: "Create branding, prepare your pitch, and present your innovation on Demo Day.",
     icon: Rocket,
   },
@@ -104,7 +104,7 @@ export default function LandingPage() {
             Teach your child to think critically with AI — and build real innovations
           </h1>
           <p className="text-muted-foreground mb-8 max-w-2xl mx-auto text-left" data-testid="text-hero-description">
-            EDNOV8 AI is a 10-session mentorship program for senior secondary students (SS1–SS3) who want to understand artificial intelligence, develop entrepreneurial thinking, and build AI-powered projects they can showcase to universities and scholarship committees.
+            EDNOV8 AI is a 12-session mentorship program for senior secondary students (SS1–SS3) who want to understand artificial intelligence, develop entrepreneurial thinking, and build AI-powered projects they can showcase to universities and scholarship committees.
           </p>
           <div className="flex items-center justify-center gap-3 flex-wrap">
             <Link href="/enroll">
@@ -129,7 +129,7 @@ export default function LandingPage() {
       <section className="border-y border-border/50 py-10 px-6 bg-card">
         <div className="max-w-4xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
           {[
-            { value: "10", label: "Sessions" },
+            { value: "12", label: "Sessions" },
             { value: "SS1–SS3", label: "Class Levels" },
             { value: "1:1", label: "Mentorship" },
             { value: "No-Code", label: "App Building" },
@@ -147,7 +147,7 @@ export default function LandingPage() {
         <div className="max-w-4xl mx-auto">
           <h2 className="text-lg font-bold mb-2 text-center" data-testid="text-curriculum-heading">Program Phases</h2>
           <p className="text-muted-foreground mb-10 text-center max-w-xl mx-auto">
-            A structured 10-session journey from understanding AI to launching your own innovation.
+            A structured 12-session journey from understanding AI to launching your own innovation.
           </p>
           <div className="grid md:grid-cols-2 gap-4">
             {phases.map((phase) => (
