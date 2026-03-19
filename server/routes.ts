@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertStudentSchema, insertPaymentSchema } from "@shared/schema";
+import { insertStudentSchema, insertPaymentSchema, insertBookingSchema } from "@shared/schema";
 
 export async function registerRoutes(
   httpServer: Server,
@@ -79,6 +79,34 @@ export async function registerRoutes(
     const payment = await storage.updatePaymentStatus(req.params.id, status, reference);
     if (!payment) return res.status(404).json({ message: "Payment not found" });
     res.json(payment);
+  });
+
+  // Bookings
+  app.get("/api/bookings", async (_req, res) => {
+    const bookings = await storage.getBookings();
+    res.json(bookings);
+  });
+
+  app.get("/api/bookings/date/:date", async (req, res) => {
+    const bookings = await storage.getBookingsByDate(req.params.date);
+    res.json(bookings);
+  });
+
+  app.post("/api/bookings", async (req, res) => {
+    const parsed = insertBookingSchema.safeParse(req.body);
+    if (!parsed.success) {
+      return res.status(400).json({ message: "Validation error", errors: parsed.error.flatten() });
+    }
+    const booking = await storage.createBooking(parsed.data);
+    res.status(201).json(booking);
+  });
+
+  app.patch("/api/bookings/:id/status", async (req, res) => {
+    const { status } = req.body;
+    if (!status) return res.status(400).json({ message: "Status required" });
+    const booking = await storage.updateBookingStatus(req.params.id, status);
+    if (!booking) return res.status(404).json({ message: "Booking not found" });
+    res.json(booking);
   });
 
   // Dashboard stats

@@ -4,6 +4,7 @@ import {
   type Session, type InsertSession,
   type StudentProgress, type InsertProgress,
   type Payment, type InsertPayment,
+  type Booking, type InsertBooking,
 } from "@shared/schema";
 import { randomUUID } from "crypto";
 
@@ -32,6 +33,12 @@ export interface IStorage {
   getPaymentsByStudent(studentId: string): Promise<Payment[]>;
   createPayment(payment: InsertPayment): Promise<Payment>;
   updatePaymentStatus(id: string, status: string, reference?: string): Promise<Payment | undefined>;
+
+  // Bookings
+  getBookings(): Promise<Booking[]>;
+  getBookingsByDate(date: string): Promise<Booking[]>;
+  createBooking(booking: InsertBooking): Promise<Booking>;
+  updateBookingStatus(id: string, status: string): Promise<Booking | undefined>;
 }
 
 export class MemStorage implements IStorage {
@@ -40,6 +47,7 @@ export class MemStorage implements IStorage {
   private sessionsMap: Map<string, Session>;
   private progress: Map<string, StudentProgress>;
   private paymentsMap: Map<string, Payment>;
+  private bookingsMap: Map<string, Booking>;
 
   constructor() {
     this.users = new Map();
@@ -47,8 +55,10 @@ export class MemStorage implements IStorage {
     this.sessionsMap = new Map();
     this.progress = new Map();
     this.paymentsMap = new Map();
+    this.bookingsMap = new Map();
     this.seedCurriculum();
     this.seedDemoData();
+    this.seedBookings();
   }
 
   private seedCurriculum() {
@@ -381,6 +391,78 @@ export class MemStorage implements IStorage {
       paidAt: status === "paid" ? new Date().toISOString().split("T")[0] : payment.paidAt,
     };
     this.paymentsMap.set(id, updated);
+    return updated;
+  }
+
+  // Bookings
+  private seedBookings() {
+    const demoBookings: Omit<Booking, "id">[] = [
+      {
+        studentName: "Adaeze Okonkwo",
+        studentEmail: "adaeze.o@school.ng",
+        studentPhone: "08012345678",
+        date: "2026-03-22",
+        timeSlot: "10:00 AM",
+        sessionType: "mentorship",
+        notes: "Session 5 — Designing Your AI App",
+        status: "confirmed",
+        createdAt: "2026-03-19",
+      },
+      {
+        studentName: "Emeka Nnamdi",
+        studentEmail: "emeka.n@school.ng",
+        studentPhone: "08087654321",
+        date: "2026-03-22",
+        timeSlot: "2:00 PM",
+        sessionType: "mentorship",
+        notes: "Session 3 — From Idea to Mini-Business",
+        status: "confirmed",
+        createdAt: "2026-03-19",
+      },
+      {
+        studentName: "Fatima Abdullahi",
+        studentEmail: "fatima.a@school.ng",
+        studentPhone: "08065432109",
+        date: "2026-03-24",
+        timeSlot: "11:00 AM",
+        sessionType: "intro_call",
+        notes: "Introductory call — orientation",
+        status: "pending",
+        createdAt: "2026-03-19",
+      },
+    ];
+    demoBookings.forEach((b) => {
+      const id = randomUUID();
+      this.bookingsMap.set(id, { ...b, id });
+    });
+  }
+
+  async getBookings(): Promise<Booking[]> {
+    return Array.from(this.bookingsMap.values()).sort((a, b) => {
+      const dateDiff = a.date.localeCompare(b.date);
+      if (dateDiff !== 0) return dateDiff;
+      return a.timeSlot.localeCompare(b.timeSlot);
+    });
+  }
+
+  async getBookingsByDate(date: string): Promise<Booking[]> {
+    return Array.from(this.bookingsMap.values())
+      .filter((b) => b.date === date)
+      .sort((a, b) => a.timeSlot.localeCompare(b.timeSlot));
+  }
+
+  async createBooking(insertBooking: InsertBooking): Promise<Booking> {
+    const id = randomUUID();
+    const booking: Booking = { ...insertBooking, id };
+    this.bookingsMap.set(id, booking);
+    return booking;
+  }
+
+  async updateBookingStatus(id: string, status: string): Promise<Booking | undefined> {
+    const booking = this.bookingsMap.get(id);
+    if (!booking) return undefined;
+    const updated = { ...booking, status };
+    this.bookingsMap.set(id, updated);
     return updated;
   }
 }

@@ -1,4 +1,4 @@
-import { Home, Users, BookOpen, CreditCard, BarChart3, FileText } from "lucide-react";
+import { Home, Users, BookOpen, CreditCard, BarChart3, FileText, CalendarDays } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import {
   Sidebar,
@@ -12,19 +12,21 @@ import {
   SidebarHeader,
   SidebarFooter,
 } from "@/components/ui/sidebar";
-import { Edinov8Logo } from "./edinov8-logo";
+import { Ednov8Logo } from "./edinov8-logo";
 import { PerplexityAttribution } from "./PerplexityAttribution";
 
 const navItems = [
   { title: "Dashboard", href: "/admin", icon: BarChart3 },
   { title: "Students", href: "/admin/students", icon: Users },
   { title: "Curriculum", href: "/admin/curriculum", icon: BookOpen },
+  { title: "Schedule", href: "/admin/schedule", icon: CalendarDays },
   { title: "Payments", href: "/admin/payments", icon: CreditCard },
 ];
 
 const publicItems = [
   { title: "Landing Page", href: "/", icon: Home },
   { title: "Enroll", href: "/enroll", icon: FileText },
+  { title: "Book Session", href: "/book", icon: CalendarDays },
 ];
 
 export function AppSidebar() {
@@ -34,9 +36,9 @@ export function AppSidebar() {
     <Sidebar data-testid="app-sidebar">
       <SidebarHeader className="p-4">
         <Link href="/admin" className="flex items-center gap-3">
-          <Edinov8Logo size={36} />
+          <Ednov8Logo size={36} />
           <div>
-            <div className="font-semibold text-sm" data-testid="text-brand-name">Edinov8</div>
+            <div className="font-semibold text-sm" data-testid="text-brand-name">EDNOV8 AI</div>
             <div className="text-xs text-muted-foreground">Mentorship Program</div>
           </div>
         </Link>

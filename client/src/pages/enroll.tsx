@@ -23,7 +23,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Edinov8Logo } from "@/components/edinov8-logo";
+import { Ednov8Logo } from "@/components/edinov8-logo";
+import { WhatsAppFloatingButton, WhatsAppEnrollmentLink } from "@/components/whatsapp-button";
 import { useTheme } from "@/components/theme-provider";
 import { ArrowLeft, ArrowRight, CheckCircle2, Sun, Moon } from "lucide-react";
 
@@ -106,9 +107,10 @@ export default function EnrollPage() {
             </div>
             <h2 className="text-lg font-bold mb-2" data-testid="text-success-title">Enrollment Submitted</h2>
             <p className="text-sm text-muted-foreground mb-6">
-              Thank you for enrolling in the Edinov8 Mentorship Program. We'll review your application and reach out within 48 hours to confirm your spot and discuss next steps.
+              Thank you for enrolling in the EDNOV8 AI Mentorship Program. We'll review your application and reach out within 48 hours to confirm your spot and discuss next steps.
             </p>
             <div className="flex flex-col gap-2">
+              <WhatsAppEnrollmentLink studentName={form.getValues("fullName")} />
               <Link href="/">
                 <Button variant="secondary" className="w-full" data-testid="button-back-home">Back to Home</Button>
               </Link>
@@ -125,8 +127,8 @@ export default function EnrollPage() {
       <header className="border-b border-border/50 sticky top-0 z-50 bg-background/80 backdrop-blur-sm">
         <div className="max-w-5xl mx-auto px-6 py-3 flex items-center justify-between gap-4">
           <Link href="/" className="flex items-center gap-2">
-            <Edinov8Logo size={28} />
-            <span className="font-semibold text-sm">Edinov8</span>
+            <Ednov8Logo size={28} />
+            <span className="font-semibold text-sm">EDNOV8 AI</span>
           </Link>
           <Button size="icon" variant="ghost" onClick={toggleTheme} aria-label="Toggle theme">
             {theme === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
@@ -139,7 +141,7 @@ export default function EnrollPage() {
           <Link href="/" className="inline-flex items-center gap-1 text-sm text-muted-foreground mb-4 hover:text-foreground transition-colors">
             <ArrowLeft className="w-3 h-3" /> Back to program details
           </Link>
-          <h1 className="text-xl font-bold mb-2" data-testid="text-enroll-title">Enroll in Edinov8</h1>
+          <h1 className="text-xl font-bold mb-2" data-testid="text-enroll-title">Enroll in EDNOV8 AI</h1>
           <p className="text-sm text-muted-foreground">
             Complete the form below to apply for the mentorship program. All fields are required.
           </p>
@@ -416,6 +418,8 @@ export default function EnrollPage() {
           </form>
         </Form>
       </div>
+
+      <WhatsAppFloatingButton />
     </div>
   );
 }

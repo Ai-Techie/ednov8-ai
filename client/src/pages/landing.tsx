@@ -2,7 +2,8 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Edinov8Logo } from "@/components/edinov8-logo";
+import { Ednov8Logo } from "@/components/edinov8-logo";
+import { WhatsAppFloatingButton } from "@/components/whatsapp-button";
 import { useTheme } from "@/components/theme-provider";
 import {
   Brain,
@@ -17,6 +18,7 @@ import {
   GraduationCap,
   Code2,
   Palette,
+  CalendarDays,
 } from "lucide-react";
 
 const phases = [
@@ -68,8 +70,8 @@ export default function LandingPage() {
       <header className="border-b border-border/50 sticky top-0 z-50 bg-background/80 backdrop-blur-sm">
         <div className="max-w-5xl mx-auto px-6 py-3 flex items-center justify-between gap-4">
           <div className="flex items-center gap-2">
-            <Edinov8Logo size={28} />
-            <span className="font-semibold text-sm" data-testid="text-nav-brand">Edinov8</span>
+            <Ednov8Logo size={28} />
+            <span className="font-semibold text-sm" data-testid="text-nav-brand">EDNOV8 AI</span>
           </div>
           <div className="flex items-center gap-2">
             <Button
@@ -102,7 +104,7 @@ export default function LandingPage() {
             Teach your child to think critically with AI — and build real innovations
           </h1>
           <p className="text-muted-foreground mb-8 max-w-2xl mx-auto text-left" data-testid="text-hero-description">
-            Edinov8 is a 10-session mentorship program for senior secondary students (SS1–SS3) who want to understand artificial intelligence, develop entrepreneurial thinking, and build AI-powered projects they can showcase to universities and scholarship committees.
+            EDNOV8 AI is a 10-session mentorship program for senior secondary students (SS1–SS3) who want to understand artificial intelligence, develop entrepreneurial thinking, and build AI-powered projects they can showcase to universities and scholarship committees.
           </p>
           <div className="flex items-center justify-center gap-3 flex-wrap">
             <Link href="/enroll">
@@ -256,21 +258,31 @@ export default function LandingPage() {
           <p className="text-muted-foreground mb-6">
             Give your child a head start in the AI-driven future. Spaces are limited for personalized one-on-one mentorship.
           </p>
-          <Link href="/enroll">
-            <Button size="lg" data-testid="button-cta-enroll">
-              Enroll Now
-              <ArrowRight className="w-4 h-4 ml-2" />
-            </Button>
-          </Link>
+          <div className="flex items-center justify-center gap-3 flex-wrap">
+            <Link href="/enroll">
+              <Button size="lg" data-testid="button-cta-enroll">
+                Enroll Now
+                <ArrowRight className="w-4 h-4 ml-2" />
+              </Button>
+            </Link>
+            <Link href="/book">
+              <Button size="lg" variant="secondary" data-testid="button-cta-book">
+                <CalendarDays className="w-4 h-4 mr-2" />
+                Book a Session
+              </Button>
+            </Link>
+          </div>
         </div>
       </section>
+
+      <WhatsAppFloatingButton />
 
       {/* Footer */}
       <footer className="border-t border-border/50 py-8 px-6 text-center text-sm text-muted-foreground">
         <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
-            <Edinov8Logo size={20} />
-            <span>Edinov8 Mentorship Program</span>
+            <Ednov8Logo size={20} />
+            <span>EDNOV8 AI Mentorship Program</span>
           </div>
           <div className="flex items-center gap-4">
             <span>Lagos, Nigeria</span>

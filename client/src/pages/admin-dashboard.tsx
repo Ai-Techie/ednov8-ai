@@ -44,7 +44,7 @@ export default function AdminDashboard() {
     <div className="p-6 space-y-6 max-w-5xl">
       <div>
         <h1 className="text-xl font-bold" data-testid="text-dashboard-title">Dashboard</h1>
-        <p className="text-sm text-muted-foreground">Overview of your Edinov8 Mentorship Program.</p>
+        <p className="text-sm text-muted-foreground">Overview of your EDNOV8 AI Mentorship Program.</p>
       </div>
 
       {/* KPI Cards */}

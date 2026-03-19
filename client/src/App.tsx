@@ -16,6 +16,8 @@ import AdminDashboard from "@/pages/admin-dashboard";
 import AdminStudents from "@/pages/admin-students";
 import AdminCurriculum from "@/pages/admin-curriculum";
 import AdminPayments from "@/pages/admin-payments";
+import AdminSchedule from "@/pages/admin-schedule";
+import BookSessionPage from "@/pages/book-session";
 
 function ThemeToggle() {
   const { theme, toggleTheme } = useTheme();
@@ -61,6 +63,7 @@ function AppRouter() {
       {/* Public pages — full-screen, no sidebar */}
       <Route path="/" component={LandingPage} />
       <Route path="/enroll" component={EnrollPage} />
+      <Route path="/book" component={BookSessionPage} />
 
       {/* Admin pages — sidebar layout */}
       <Route path="/admin">
@@ -71,6 +74,9 @@ function AppRouter() {
       </Route>
       <Route path="/admin/curriculum">
         <AdminLayout><AdminCurriculum /></AdminLayout>
+      </Route>
+      <Route path="/admin/schedule">
+        <AdminLayout><AdminSchedule /></AdminLayout>
       </Route>
       <Route path="/admin/payments">
         <AdminLayout><AdminPayments /></AdminLayout>

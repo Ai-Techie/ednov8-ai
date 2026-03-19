@@ -58,6 +58,19 @@ export const payments = pgTable("payments", {
   createdAt: text("created_at").notNull(),
 });
 
+export const bookings = pgTable("bookings", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  studentName: text("student_name").notNull(),
+  studentEmail: text("student_email").notNull(),
+  studentPhone: text("student_phone").notNull(),
+  date: text("date").notNull(),
+  timeSlot: text("time_slot").notNull(),
+  sessionType: text("session_type").notNull().default("mentorship"),
+  notes: text("notes"),
+  status: text("status").notNull().default("pending"),
+  createdAt: text("created_at").notNull(),
+});
+
 // Insert schemas
 export const insertUserSchema = createInsertSchema(users).pick({
   username: true,
@@ -79,6 +92,13 @@ export const insertStudentSchema = createInsertSchema(students).omit({ id: true 
 export const insertSessionSchema = createInsertSchema(sessions).omit({ id: true });
 export const insertProgressSchema = createInsertSchema(studentProgress).omit({ id: true });
 export const insertPaymentSchema = createInsertSchema(payments).omit({ id: true });
+export const insertBookingSchema = createInsertSchema(bookings).omit({ id: true }).extend({
+  studentName: z.string().min(2, "Name is required"),
+  studentEmail: z.string().email("Valid email required"),
+  studentPhone: z.string().min(10, "Valid phone number required"),
+  date: z.string().min(1, "Date is required"),
+  timeSlot: z.string().min(1, "Time slot is required"),
+});
 
 // Types
 export type InsertUser = z.infer<typeof insertUserSchema>;
@@ -91,3 +111,5 @@ export type StudentProgress = typeof studentProgress.$inferSelect;
 export type InsertProgress = z.infer<typeof insertProgressSchema>;
 export type Payment = typeof payments.$inferSelect;
 export type InsertPayment = z.infer<typeof insertPaymentSchema>;
+export type Booking = typeof bookings.$inferSelect;
+export type InsertBooking = z.infer<typeof insertBookingSchema>;

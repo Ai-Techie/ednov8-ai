@@ -1,4 +1,4 @@
-export function Edinov8Logo({ className = "", size = 32 }: { className?: string; size?: number }) {
+export function Ednov8Logo({ className = "", size = 32 }: { className?: string; size?: number }) {
   return (
     <svg
       width={size}
@@ -6,7 +6,7 @@ export function Edinov8Logo({ className = "", size = 32 }: { className?: string;
       viewBox="0 0 48 48"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      aria-label="Edinov8 Logo"
+      aria-label="EDNOV8 AI Logo"
       className={className}
     >
       {/* Brain/lightbulb mashup — representing AI + Innovation */}
