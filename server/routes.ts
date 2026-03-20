@@ -3,6 +3,28 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertStudentSchema, insertPaymentSchema, insertBookingSchema } from "@shared/schema";
 
+// WhatsApp notification via CallMeBot
+async function sendWhatsAppNotification(message: string) {
+  const phone = process.env.CALLMEBOT_PHONE;
+  const apikey = process.env.CALLMEBOT_APIKEY;
+  if (!phone || !apikey) {
+    console.log("[notify] WhatsApp notification skipped (CALLMEBOT_PHONE or CALLMEBOT_APIKEY not set)");
+    return;
+  }
+  try {
+    const encoded = encodeURIComponent(message);
+    const url = `https://api.callmebot.com/whatsapp.php?phone=${phone}&apikey=${apikey}&text=${encoded}`;
+    const res = await fetch(url);
+    if (res.ok) {
+      console.log("[notify] WhatsApp notification sent successfully");
+    } else {
+      console.error(`[notify] WhatsApp notification failed: ${res.status}`);
+    }
+  } catch (err) {
+    console.error("[notify] WhatsApp notification error:", err);
+  }
+}
+
 export async function registerRoutes(
   httpServer: Server,
   app: Express
@@ -26,6 +48,11 @@ export async function registerRoutes(
       return res.status(400).json({ message: "Validation error", errors: parsed.error.flatten() });
     }
     const student = await storage.createStudent(parsed.data);
+
+    // Send WhatsApp notification
+    const msg = `*New EDNOV8 AI Enrollment*\n\nStudent: ${student.fullName}\nEmail: ${student.email}\nPhone: ${student.phone}\nAge: ${student.age}\nSchool: ${student.school}\nClass: ${student.classLevel}\nParent: ${student.parentName}\nParent Phone: ${student.parentPhone}\nTrack: ${student.track}\nFormat: ${student.format}`;
+    sendWhatsAppNotification(msg).catch(() => {});
+
     res.status(201).json(student);
   });
 
@@ -98,6 +125,11 @@ export async function registerRoutes(
       return res.status(400).json({ message: "Validation error", errors: parsed.error.flatten() });
     }
     const booking = await storage.createBooking(parsed.data);
+
+    // Send WhatsApp notification
+    const msg = `*New EDNOV8 AI Booking*\n\nStudent: ${booking.studentName}\nEmail: ${booking.studentEmail}\nPhone: ${booking.studentPhone}\nDate: ${booking.date}\nTime: ${booking.timeSlot}\nType: ${booking.sessionType}\nNotes: ${booking.notes || "None"}`;
+    sendWhatsAppNotification(msg).catch(() => {});
+
     res.status(201).json(booking);
   });
 
