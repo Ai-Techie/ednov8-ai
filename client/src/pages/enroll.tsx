@@ -5,6 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
+import { syncToGoogleForm } from "@/lib/google-form-sync";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -75,8 +76,26 @@ export default function EnrollPage() {
 
   const enrollMutation = useMutation({
     mutationFn: async (data: EnrollForm) => {
+      // Submit to dashboard API
       const res = await apiRequest("POST", "/api/students", data);
-      return res.json();
+      const student = await res.json();
+
+      // Also sync to Google Form / Sheets (fire-and-forget)
+      syncToGoogleForm({
+        fullName: data.fullName,
+        email: data.email,
+        phone: data.phone,
+        age: data.age,
+        school: data.school,
+        classLevel: data.classLevel,
+        parentName: data.parentName,
+        parentPhone: data.parentPhone,
+        parentEmail: data.parentEmail,
+        track: data.track,
+        format: data.format,
+      });
+
+      return student;
     },
     onSuccess: () => {
       setSubmitted(true);
@@ -263,9 +282,10 @@ export default function EnrollPage() {
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                          <SelectItem value="SS1">SS1</SelectItem>
-                          <SelectItem value="SS2">SS2</SelectItem>
-                          <SelectItem value="SS3">SS3</SelectItem>
+                          <SelectItem value="JSS 3">JSS 3</SelectItem>
+                          <SelectItem value="SSS 1">SSS 1</SelectItem>
+                          <SelectItem value="SSS 2">SSS 2</SelectItem>
+                          <SelectItem value="SSS 3">SSS 3</SelectItem>
                           <SelectItem value="School Leaver">School Leaver</SelectItem>
                         </SelectContent>
                       </Select>

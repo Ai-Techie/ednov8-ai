@@ -35,7 +35,7 @@ export default function AdminCurriculum() {
       <div className="flex items-center justify-between gap-4 flex-wrap">
         <div>
           <h1 className="text-xl font-bold" data-testid="text-curriculum-title">Curriculum</h1>
-          <p className="text-sm text-muted-foreground">10-session mentorship program structure.</p>
+          <p className="text-sm text-muted-foreground">12-session mentorship program structure.</p>
         </div>
         <Badge variant="secondary">
           <BookOpen className="w-3 h-3 mr-1" />

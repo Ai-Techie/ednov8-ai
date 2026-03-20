@@ -3,7 +3,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Ednov8Logo } from "@/components/edinov8-logo";
-import { WhatsAppFloatingButton } from "@/components/whatsapp-button";
 import { useTheme } from "@/components/theme-provider";
 import {
   Brain,
@@ -19,6 +18,7 @@ import {
   Code2,
   Palette,
   CalendarDays,
+  MessageCircle,
 } from "lucide-react";
 
 const phases = [
@@ -39,21 +39,21 @@ const phases = [
   {
     number: "03",
     title: "Technical Build",
-    sessions: "Sessions 5-8",
+    sessions: "Sessions 5-9",
     description: "Design and build your own AI-powered application using no-code tools.",
     icon: Code2,
   },
   {
     number: "04",
     title: "Launch Prep",
-    sessions: "Sessions 9-12",
+    sessions: "Sessions 10-12",
     description: "Create branding, prepare your pitch, and present your innovation on Demo Day.",
     icon: Rocket,
   },
 ];
 
 const benefits = [
-  "Understand AI deeply — not just use it, but think critically about it",
+  "Understand AI deeply, not just use it, but think critically about it",
   "Build a real AI-powered project from scratch",
   "Develop entrepreneurial and innovation skills",
   "Create a portfolio for university and scholarship applications",
@@ -83,9 +83,16 @@ export default function LandingPage() {
             >
               {theme === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </Button>
-            <Link href="/enroll">
-              <Button size="sm" data-testid="button-nav-enroll">Enroll Now</Button>
-            </Link>
+            <a
+              href="https://api.whatsapp.com/send?phone=2347065800364&text=Hello%2C%20I'm%20interested%20in%20the%20EDNOV8%20AI%20Mentorship%20Program."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Button size="sm" data-testid="button-nav-chat">
+                <MessageCircle className="w-3 h-3 mr-1" />
+                Chat with Us
+              </Button>
+            </a>
             <Link href="/admin">
               <Button size="sm" variant="ghost" data-testid="button-nav-admin">Admin</Button>
             </Link>
@@ -101,18 +108,22 @@ export default function LandingPage() {
             One-on-One Mentorship
           </Badge>
           <h1 className="text-xl font-bold tracking-tight mb-4" data-testid="text-hero-title">
-            Teach your child to think critically with AI — and build real innovations
+            Teach your child to think critically with AI and build real innovations
           </h1>
           <p className="text-muted-foreground mb-8 max-w-2xl mx-auto text-left" data-testid="text-hero-description">
-            EDNOV8 AI is a 12-session mentorship program for senior secondary students (SS1–SS3) who want to understand artificial intelligence, develop entrepreneurial thinking, and build AI-powered projects they can showcase to universities and scholarship committees.
+            EDNOV8 AI is a 12-session mentorship program for secondary school students who want to understand artificial intelligence, develop entrepreneurial thinking, and build AI-powered projects they can showcase to universities and scholarship committees.
           </p>
           <div className="flex items-center justify-center gap-3 flex-wrap">
-            <Link href="/enroll">
-              <Button size="lg" data-testid="button-hero-enroll">
-                Enroll Your Child
-                <ArrowRight className="w-4 h-4 ml-2" />
+            <a
+              href="https://api.whatsapp.com/send?phone=2347065800364&text=Hello%2C%20I'm%20interested%20in%20the%20EDNOV8%20AI%20Mentorship%20Program.%20I'd%20like%20to%20learn%20more."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Button size="lg" data-testid="button-hero-chat">
+                <MessageCircle className="w-4 h-4 mr-2" />
+                Chat with Us
               </Button>
-            </Link>
+            </a>
             <Button
               size="lg"
               variant="secondary"
@@ -130,7 +141,7 @@ export default function LandingPage() {
         <div className="max-w-4xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
           {[
             { value: "12", label: "Sessions" },
-            { value: "SS1–SS3", label: "Class Levels" },
+            { value: "Secondary", label: "School Level" },
             { value: "1:1", label: "Mentorship" },
             { value: "No-Code", label: "App Building" },
           ].map((stat) => (
@@ -202,7 +213,7 @@ export default function LandingPage() {
               {
                 icon: Palette,
                 title: "AI Innovation Portfolio",
-                description: "Project documentation, AI reasoning exercises, and research notes — ready for university applications.",
+                description: "Project documentation, AI reasoning exercises, and research notes, ready for university applications.",
               },
               {
                 icon: Rocket,
@@ -212,7 +223,7 @@ export default function LandingPage() {
               {
                 icon: Users,
                 title: "Final Presentation",
-                description: "Students present their AI solution — building confidence and communication skills.",
+                description: "Students present their AI solution, building confidence and communication skills.",
               },
             ].map((item) => (
               <Card key={item.title}>
@@ -238,7 +249,7 @@ export default function LandingPage() {
           </p>
           <div className="grid sm:grid-cols-3 gap-4 text-sm">
             {[
-              { icon: Shield, label: "Ages 13+ (SS1–SS3)" },
+              { icon: Shield, label: "Ages 13+" },
               { icon: Code2, label: "Laptop or tablet with internet" },
               { icon: Brain, label: "Free Google account for AI tools" },
             ].map((req) => (
@@ -259,12 +270,16 @@ export default function LandingPage() {
             Give your child a head start in the AI-driven future. Spaces are limited for personalized one-on-one mentorship.
           </p>
           <div className="flex items-center justify-center gap-3 flex-wrap">
-            <Link href="/enroll">
-              <Button size="lg" data-testid="button-cta-enroll">
-                Enroll Now
-                <ArrowRight className="w-4 h-4 ml-2" />
+            <a
+              href="https://api.whatsapp.com/send?phone=2347065800364&text=Hello%2C%20I'm%20interested%20in%20the%20EDNOV8%20AI%20Mentorship%20Program.%20I'd%20like%20to%20learn%20more."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Button size="lg" data-testid="button-cta-chat">
+                <MessageCircle className="w-4 h-4 mr-2" />
+                Chat with Us
               </Button>
-            </Link>
+            </a>
             <Link href="/book">
               <Button size="lg" variant="secondary" data-testid="button-cta-book">
                 <CalendarDays className="w-4 h-4 mr-2" />
@@ -274,8 +289,6 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
-
-      <WhatsAppFloatingButton />
 
       {/* Footer */}
       <footer className="border-t border-border/50 py-8 px-6 text-center text-sm text-muted-foreground">
